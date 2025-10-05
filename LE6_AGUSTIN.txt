@@ -1,0 +1,75 @@
+#include <stdio.h>
+
+float ADD(float a, float b);
+float SUBTRACT(float a, float b);
+float MULTIPLY(float a, float b);
+float DIVIDE(float a, float b);
+
+int main() {
+float number1, number2, result;
+int choice;
+
+do {
+    printf("\nMultiple functions to perform Arithmetic  Operations IT1R7\n\n");
+
+    printf("Enter first number: ");
+        scanf("%f", &number1);
+    printf("Enter second number: ");
+        scanf("%f", &number2);
+
+    printf("\nChoose Operation:\n");
+    printf("[1] Addition\n");
+    printf("[2] Subtraction\n");
+    printf("[3] Multiplication\n");
+    printf("[4] Division\n");
+    printf("[5] Exit Program\n\n");
+
+    printf("Enter choice from [1-5]: ");
+        scanf("%d", &choice);
+
+switch (choice) {
+    case 1:
+        result = ADD(number1, number2);
+    printf("\n%.0f + %.0f = %.0f\n", number1, number2, result);
+    break;
+    
+    case 2:
+        result = SUBTRACT(number1, number2);
+    printf("\n%.0f - %.0f = %.0f\n", number1, number2, result);
+    break;
+    
+    case 3:
+        result = MULTIPLY(number1, number2);
+    printf("\n%.0f * %.0f = %.0f\n", number1, number2, result);
+    break;
+    
+    case 4:
+     if (number2 != 0) {
+        result = DIVIDE(number1, number2);
+    printf("\n%.0f / %.0f = %.2f\n", number1, number2, result);
+    } else {
+    printf("\nError: Division by zero is not allowed.\n");
+    }
+    break;
+    
+    case 5:
+    printf("\nExiting program... Thank you sir  belated HAPPY TEACHERS DAY!\n");
+    break;
+    default:
+    printf("\nInvalid choice! Please select from 1 to 5.\n");
+    }
+
+} while (choice != 5);
+return 0;}
+float ADD(float a, float b)
+{return a + b;}
+
+float SUBTRACT(float a, float b) 
+{return a - b;}
+
+float MULTIPLY(float a, float b)  
+{return a * b;}
+
+float DIVIDE(float a, float b) 
+{return a / b;}
+
